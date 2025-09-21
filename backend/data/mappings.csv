@@ -1,0 +1,6 @@
+ayush_term,namaste_code,icd_code,icd_desc,mapping_type,source,confidence
+Vata imbalance,NAM001,XA7G2,Disorder of body energy balance,equivalent,NAMASTE,0.95
+Pitta imbalance,NAM002,XB1C4,Digestive system disorder,equivalent,NAMASTE,0.90
+Kapha imbalance,NAM003,XC9K8,Respiratory system disorder,equivalent,NAMASTE,0.90
+Sandhivata,NAM004,FA01.0,Primary Osteoarthritis,equivalent,manual,0.90
+Prameha,NAM005,GB20.1,Diabetes mellitus related disorder,related,manual,0.80
