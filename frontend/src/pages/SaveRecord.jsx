@@ -2,13 +2,11 @@ import { useState } from "react";
 import axios from "axios";
 
 export default function SaveRecord() {
-  const [patientId, setPatientId] = useState("");
+  const [patientAadhar, setPatientAadhar] = useState("");
   const [termQuery, setTermQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [selectedTerms, setSelectedTerms] = useState([]); // { ayush_term, mappings }
   const [saving, setSaving] = useState(false);
-
-  const token = localStorage.getItem("token");
 
   // Autocomplete search
   const handleSearch = async (q) => {
@@ -25,10 +23,7 @@ export default function SaveRecord() {
   // Select a term and fetch mapping
   const handleSelectTerm = async (ayush_term) => {
     try {
-      const res = await axios.post(
-        "http://localhost:5000/translate",
-        { ayush_term }
-      );
+      const res = await axios.post("http://localhost:5000/translate", { ayush_term });
       const mappingData = { ayush_term, mappings: res.data.mappings };
       setSelectedTerms((prev) => [...prev, mappingData]);
       setTermQuery("");
@@ -45,13 +40,14 @@ export default function SaveRecord() {
 
   // Save FHIR Bundle
   const saveRecord = async () => {
-    if (!patientId) return alert("Enter patient ID");
+    if (!patientAadhar) return alert("Enter patient Aadhar");
     if (selectedTerms.length === 0) return alert("Select at least one AYUSH term");
 
+    // Build bundle with Aadhar as subject
     const bundle = {
       resourceType: "Bundle",
       type: "transaction",
-      subject: patientId,
+      subject: patientAadhar, // 👈 Aadhar is the patient ID
       entry: selectedTerms.map((t, idx) => ({
         resource: {
           resourceType: "Observation",
@@ -65,17 +61,16 @@ export default function SaveRecord() {
 
     try {
       setSaving(true);
-      const res = await axios.post(
-        "http://localhost:5000/fhir/Bundle",
-        bundle,
-        { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/fhir+json" } }
-      );
-      alert(`Record saved! QR Token: ${res.data.qr_token}`);
-      setPatientId("");
+      const res = await axios.post("http://localhost:5000/fhir/Bundle", bundle, {
+        headers: { "Content-Type": "application/fhir+json" },
+      });
+
+      alert(`✅ Record saved! Patient QR Token: ${res.data.qr_token}`);
+      setPatientAadhar("");
       setSelectedTerms([]);
     } catch (err) {
       console.error(err);
-      alert("Error saving record");
+      alert("❌ Error saving record");
     } finally {
       setSaving(false);
     }
@@ -88,9 +83,9 @@ export default function SaveRecord() {
       <div className="mb-4">
         <input
           type="text"
-          placeholder="Patient ID"
-          value={patientId}
-          onChange={(e) => setPatientId(e.target.value)}
+          placeholder="Patient Aadhar"
+          value={patientAadhar}
+          onChange={(e) => setPatientAadhar(e.target.value)}
           className="border p-2 w-full rounded"
         />
       </div>
@@ -124,7 +119,9 @@ export default function SaveRecord() {
           <ul className="space-y-2">
             {selectedTerms.map((t, idx) => (
               <li key={idx} className="flex justify-between items-center border p-2 rounded">
-                <span>{t.ayush_term} → {t.mappings.map(m => m.icd_code).join(", ")}</span>
+                <span>
+                  {t.ayush_term} → {t.mappings.map((m) => m.icd_code).join(", ")}
+                </span>
                 <button
                   onClick={() => removeTerm(idx)}
                   className="text-red-500 px-2 py-1 border rounded"

@@ -28,6 +28,7 @@ import Layout from "../components/Layout";
 import RegisterDoctor from "../pages/RegisterDoctor";
 import LoginDoctor from "../pages/LoginDoctor";
 import DoctorDashboard from "../pages/DoctorDashboard";
+import PatientRegister from "../pages/PatientRegister"; 
 import PatientLogin from "../pages/PatientLogin";
 import PatientDashboard from "../pages/PatientDashboard";
 import SaveRecord from "../pages/SaveRecord";
@@ -49,6 +50,7 @@ function App() {
 
         {/* Patient routes */}
         <Route path="/patient/login" element={<PatientLogin />} />
+        <Route path="/patient/register" element={<PatientRegister />} />  
         <Route path="/patient/dashboard" element={<PatientDashboard />} />
 
         {/* Records */}

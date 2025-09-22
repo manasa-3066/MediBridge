@@ -1,6 +1,22 @@
+
 ayush_term,namaste_code,icd_code,icd_desc,mapping_type,source,confidence
 Vata imbalance,NAM001,XA7G2,Disorder of body energy balance,equivalent,NAMASTE,0.95
 Pitta imbalance,NAM002,XB1C4,Digestive system disorder,equivalent,NAMASTE,0.90
 Kapha imbalance,NAM003,XC9K8,Respiratory system disorder,equivalent,NAMASTE,0.90
 Sandhivata,NAM004,FA01.0,Primary Osteoarthritis,equivalent,manual,0.90
 Prameha,NAM005,GB20.1,Diabetes mellitus related disorder,related,manual,0.80
+Amavata,NAM006,FA02.0,Rheumatoid arthritis,equivalent,manual,0.85
+Vata-pitta imbalance,NAM007,XA9B1,Neurological disorder,related,NAMASTE,0.88
+Pitta-kapha imbalance,NAM008,XB2C3,Liver disorder,related,NAMASTE,0.87
+Tridosha imbalance,NAM009,XC3F9,Metabolic disorder,related,manual,0.80
+Ayush fever,NAM010,AA12.3,Fever of unknown origin,equivalent,manual,0.92
+Hridroga,NAM011,ICD10.I51.9,Heart disease,equivalent,NAMASTE,0.90
+Pralepana,NAM012,ICD10.L40.9,Skin disorder,equivalent,manual,0.88
+Sthoulya,NAM013,E66.9,Obesity,equivalent,NAMASTE,0.85
+Medoroga,NAM014,E66.1,Overweight related disorder,related,NAMASTE,0.83
+Shotha,NAM015,R60.9,Edema,equivalent,manual,0.90
+Amlapitta,NAM016,K21.9,Acid reflux disorder,related,NAMASTE,0.88
+Shwasa,NAM017,J45.9,Asthma,equivalent,NAMASTE,0.92
+Kasa,NAM018,J06.9,Acute upper respiratory infection,equivalent,NAMASTE,0.91
+Arsha,NAM019,K64.9,Hemorrhoids,equivalent,manual,0.85
+Vatarakta,NAM020,M17.9,Gout,equivalent,manual,0.87
